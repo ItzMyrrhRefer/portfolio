@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — SIMISTER Gaël</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --accent3: #38bdf8;
+    --text: #e8e8f0;
+    --text2: #9090a8;
+    --text3: #5a5a72;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.03);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── HERO ─────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(108,99,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(56,189,248,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.4rem 1rem;
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .name { color: var(--text); }
+  .hero h1 .accent { color: var(--accent); }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: #5a52e0; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover { background: var(--card); border-color: rgba(255,255,255,0.15); }
+
+  /* ─── SECTIONS ─────────────────────────────── */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    color: var(--text2);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 550px;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+  }
+
+  /* ─── ABOUT ─────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text2);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-cv {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .cv-preview {
+    width: 100%;
+    aspect-ratio: 0.707;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cv-preview-inner {
+    width: 90%;
+    padding: 1.5rem;
+    font-size: 0.65rem;
+    text-align: left;
+    color: var(--text2);
+  }
+
+  .cv-header-mock {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .cv-name-mock {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .cv-title-mock { color: var(--accent2); font-size: 0.7rem; }
+
+  .cv-section-mock {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0.6rem 0 0.3rem;
+  }
+
+  .cv-line-mock {
+    height: 3px;
+    background: var(--bg2);
+    border-radius: 2px;
+    margin-bottom: 3px;
+  }
+
+  .cv-line-mock.short { width: 60%; }
+  .cv-line-mock.shorter { width: 40%; }
+
+  .cv-label {
+    font-size: 0.8rem;
+    color: var(--text2);
+    margin-bottom: 1rem;
+  }
+
+  /* ─── COMPÉTENCES ──────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .skill-card:hover {
+    background: rgba(108,99,255,0.06);
+    border-color: rgba(108,99,255,0.3);
+    transform: translateY(-3px);
+  }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .skill-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* ─── TIMELINE ─────────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent) 0%, var(--border) 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.2);
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    color: var(--accent2);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-org {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+  }
+
+  .timeline-role {
+    font-size: 0.85rem;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text2);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .timeline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 0.5rem;
+    transition: opacity 0.2s;
+  }
+
+  .timeline-link:hover { opacity: 0.7; }
+
+  /* ─── PARCOURS GRID ──────────────────────────── */
+  .parcours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .parcours-col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ─── CONTACT ─────────────────────────────── */
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .contact-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-card p {
+    color: var(--text2);
+    font-weight: 300;
+  }
+
+  /* ─── FOOTER ─────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 0.8rem;
+    color: var(--text3);
+  }
+
+  /* ─── DIVIDER ────────────────────────────── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ─── SCROLL REVEAL ─────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid, .parcours-grid, .contact-card { grid-template-columns: 1fr; }
+    .contact-card { text-align: center; align-items: center; justify-items: center; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SIMISTER <span>Gaël</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">BTS SIO · Option SISR</div>
+    <h1>
+      <span class="name">Bonjour, je suis<br></span>
+      <span class="accent">SIMISTER Gaël</span>
+    </h1>
+    <p>Étudiant en BTS Services Informatiques aux Organisations — spécialisé en infrastructure, systèmes et réseaux. Bienvenue sur mon portfolio.</p>
+    <div class="hero-actions">
+      <a href="https://f9d0eddd-c07a-4a79-8e7d-52120e13572a.filesusr.com/ugd/6406cc_7cf88da142fa4d6a8a164f63e7be4bd2.pdf" class="btn btn-primary" target="_blank">
+        ↓ Télécharger mon CV
+      </a>
+      <a href="http://www.linkedin.com/in/gaël-simister-b56bb8327" class="btn btn-outline" target="_blank">
+        LinkedIn ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">À propos</p>
+    <h2 class="section-title">Qui suis-je ?</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Actuellement en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux (SISR), je développe des compétences techniques en administration systèmes et réseaux, virtualisation et sécurité.</p>
+      <p>Au cours de ma formation, j'ai réalisé plusieurs projets qui m'ont permis de renforcer mon autonomie et ma rigueur.</p>
+      <p>Je m'intéresse particulièrement à la gestion des systèmes et réseaux, avec une approche pratique basée sur l'expérimentation et les projets.</p>
+      <p>Mon objectif est de poursuivre mes études en Bachelor dans le domaine des systèmes et réseaux afin de me spécialiser davantage, puis d'acquérir une expérience professionnelle solide dans le secteur de l'informatique.</p>
+    </div>
+    <div class="about-cv reveal">
+      <div class="cv-preview">
+        <div class="cv-preview-inner">
+          <div class="cv-header-mock">
+            <div class="cv-name-mock">SIMISTER Gaël</div>
+            <div class="cv-title-mock">BTS SIO — Option SISR</div>
+          </div>
+          <div class="cv-section-mock">Compétences</div>
+          <div class="cv-line-mock"></div>
+          <div class="cv-line-mock short"></div>
+          <div class="cv-line-mock shorter"></div>
+          <div class="cv-section-mock">Formation</div>
+          <div class="cv-line-mock"></div>
+          <div class="cv-line-mock short"></div>
+          <div class="cv-section-mock">Expériences</div>
+          <div class="cv-line-mock"></div>
+          <div class="cv-line-mock short"></div>
+          <div class="cv-line-mock shorter"></div>
+        </div>
+      </div>
+      <p class="cv-label">Aperçu de mon CV</p>
+      <a href="https://f9d0eddd-c07a-4a79-8e7d-52120e13572a.filesusr.com/ugd/6406cc_7cf88da142fa4d6a8a164f63e7be4bd2.pdf" class="btn btn-outline" target="_blank" style="width: 100%; justify-content: center;">
+        Télécharger le PDF ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="reveal">
+    <p class="section-label">Compétences</p>
+    <h2 class="section-title">Mes domaines techniques</h2>
+    <p class="section-subtitle">Un ensemble de compétences acquises au fil de ma formation et de mes stages.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">🖥️</span>
+      <span class="skill-name">Virtualisation</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🌐</span>
+      <span class="skill-name">Réseau</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🪟</span>
+      <span class="skill-name">Windows Server</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📊</span>
+      <span class="skill-name">Supervision</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⌨️</span>
+      <span class="skill-name">Scripts</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📞</span>
+      <span class="skill-name">Téléphonie IP</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🎫</span>
+      <span class="skill-name">Ticketing</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🔥</span>
+      <span class="skill-name">Firewall</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🐧</span>
+      <span class="skill-name">Linux (Debian)</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🔧</span>
+      <span class="skill-name">Maintenance</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="reveal">
+    <p class="section-label">Parcours</p>
+    <h2 class="section-title">Formations & Expériences</h2>
+    <p class="section-subtitle">Mon chemin académique et professionnel jusqu'à aujourd'hui.</p>
+  </div>
+  <div class="parcours-grid">
+    <!-- Formations -->
+    <div class="reveal">
+      <p class="parcours-col-title">🎓 Formations</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <p class="timeline-date">2024 — 2026</p>
+          <p class="timeline-org">BTS SIO — Option SISR</p>
+          <p class="timeline-role">Lycée Les Persévérants</p>
+          <p class="timeline-desc">Formation en Services Informatiques aux Organisations, spécialité Solutions d'Infrastructure, Systèmes et Réseaux.</p>
+          <a href="https://www.lesperseverants.fr/" class="timeline-link" target="_blank">Site de l'établissement ↗</a>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-date">2021 — 2024</p>
+          <p class="timeline-org">Baccalauréat Général</p>
+          <p class="timeline-role">Lycée Gerville Réache</p>
+          <p class="timeline-desc">Spécialités HLP (Humanités, Littérature, Philosophie) et HGGSP (Histoire-Géographie, Géopolitique et Sciences Politiques).</p>
+          <a href="https://gervillereache.lyc.ac-guadeloupe.fr/" class="timeline-link" target="_blank">Site de l'établissement ↗</a>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-date">2017 — 2021</p>
+          <p class="timeline-org">Brevet des collèges</p>
+          <p class="timeline-role">Collège Rémy Nainsouta</p>
+          <p class="timeline-desc">Obtention du Diplôme National du Brevet.</p>
+          <a href="https://college-remy-nainsouta.com/" class="timeline-link" target="_blank">Site de l'établissement ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expériences -->
+    <div class="reveal">
+      <p class="parcours-col-title">💼 Expériences</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <p class="timeline-date">2025 — 2026</p>
+          <p class="timeline-org">Stage BTS SIO</p>
+          <p class="timeline-role">EPSM de la Guadeloupe</p>
+          <p class="timeline-desc">Stage axé sur l'infrastructure réseau, la virtualisation et la configuration de services informatiques.</p>
+          <a href="https://epsm-guadeloupe.fr/" class="timeline-link" target="_blank">Site de l'entreprise ↗</a>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-date">2025</p>
+          <p class="timeline-org">Stage BTS SIO</p>
+          <p class="timeline-role">EPSM de la Guadeloupe</p>
+          <p class="timeline-desc">Stage axé sur le support informatique, l'installation de matériel et la participation à des projets techniques.</p>
+          <a href="https://epsm-guadeloupe.fr/" class="timeline-link" target="_blank">Site de l'entreprise ↗</a>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-date">2021</p>
+          <p class="timeline-org">Stage de 3ème</p>
+          <p class="timeline-role">Experts Conseils Outre Mer</p>
+          <p class="timeline-desc">Stage d'observation en milieu professionnel, découverte du fonctionnement d'une entreprise de comptabilité.</p>
+          <a href="https://www.expertsconseils.fr/" class="timeline-link" target="_blank">Site de l'entreprise ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Me contacter</h2>
+  </div>
+  <div class="contact-card reveal">
+    <div>
+      <h3>Travaillons ensemble</h3>
+      <p>N'hésitez pas à me contacter pour toute opportunité, question ou collaboration.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-end;">
+      <a href="http://www.linkedin.com/in/gaël-simister-b56bb8327" class="btn btn-primary" target="_blank">
+        LinkedIn ↗
+      </a>
+      <a href="https://f9d0eddd-c07a-4a79-8e7d-52120e13572a.filesusr.com/ugd/6406cc_7cf88da142fa4d6a8a164f63e7be4bd2.pdf" class="btn btn-outline" target="_blank">
+        Télécharger mon CV
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 SIMISTER Gaël — BTS SIO Option SISR</span>
+  <a href="http://www.linkedin.com/in/gaël-simister-b56bb8327" style="color: var(--accent2); text-decoration: none; font-size: 0.8rem;" target="_blank">LinkedIn ↗</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
